@@ -5,5 +5,5 @@ Unless otherwise specified, memory addresses are for the NTSC-U version of the g
 * [[Stage Dimensions|Stage Info]]
 
 ## Low Level, Hacking Info
-* [[How the Camera Works|Camera]]
+* [[How the Camera Works|Camera-Information]]
 * [[How to Render 2D Images| 2D Image Rendering]]
