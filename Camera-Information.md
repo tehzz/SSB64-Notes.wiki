@@ -35,7 +35,7 @@ This has function pointers for each of the cameras in ssb64. There are seven tot
 + 0x18 : 8010C8C4     ("Planet Zebes Camera")
 ```
 
-## Character Zoom Camera
+## Character Zoom Camera Settings
 This is the camera that zooms in a character. Used when a battle is paused, or when the characters are doing their battle entrance animations, or the "Close-Up" camera in Training Mode.
 
 Starts at `801314F4` or active camera base + 0x40
@@ -51,7 +51,7 @@ Starts at `801314F4` or active camera base + 0x40
 
 There are some specific addresses for the Pause button handler that determines how far the screen can rotate / what's the current rotation (`80131464`)
 
-## BtT / BtP Pause Camera
+## BtT / BtP Pause Camera Settings
 * RAM: `8013150C`
 * Offset from Active Camera: `+0x58`
 
@@ -67,5 +67,21 @@ This is one of the simplest cameras, as it just zooms out. It does not follow a 
 | + 0x14 | f32 Zoom |
 
 There are two pan values that seem to work together. If both are set to the same value, the camera pans. Otherwise, it does a rotation that can never fully rotate... 
+
+## BtT / BtP Normal Camera Settings
+* RAM: `80131524`
+* Offset from Active Camera: `+0x70`
+
+This camera is for the Break the Targets / Board the Platforms. It follows one character, based on the pointer in the first field
+
+| Offset | Value |
+|--------|-------|
+| + 0x00 | Pointer to player camera in global settings struct |
+| + 0x04 | f32 X Rotation |
+| + 0x08 | f32 Y Rotation |
+| + 0x0C | f32 Zoom |
+| + 0x10 | f32 Camera Follow Speed |
+| + 0x14 | f32 FOV? |
+
 
 
